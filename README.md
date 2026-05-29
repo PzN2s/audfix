@@ -23,7 +23,9 @@ A TUI tool that diagnoses and fixes common Linux audio problems. It checks your 
 
 ## Prerequisites
 
-You only need Go to build the binary. If you do not have Go installed, grab it from your package manager:
+### Build dependencies
+
+You need Go to build the binary from source. If you do not have it yet:
 
 - **Debian / Ubuntu / Pop / Mint / Kali**: `sudo apt install golang-go git make`
 - **Fedora / RHEL / CentOS**: `sudo dnf install golang git make`
@@ -33,7 +35,11 @@ You only need Go to build the binary. If you do not have Go installed, grab it f
 - **Alpine**: `sudo apk add go git make`
 - **NixOS / Nix**: `nix-env -iA nixos.go nixos.git nixos.gnused`
 
-Or download it directly from https://go.dev/dl/ and extract it to /usr/local.
+Or download Go directly from https://go.dev/dl/ and extract it to /usr/local.
+
+### Runtime dependencies
+
+The tool installs audio packages automatically when you run `sudo audfix` and press H. You do not need to install anything manually. It handles PipeWire, WirePlumber, PulseAudio, ALSA utilities, and firmware packages on every supported distribution.
 
 ## Installation
 
