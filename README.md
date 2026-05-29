@@ -2,11 +2,11 @@
 
 A TUI tool that diagnoses and fixes common Linux audio problems. It checks your sound cards, kernel modules, audio services, ALSA mixers, and user permissions, then offers to fix what it finds.
 
-I built this because I got tired of hunting down why audio stopped working after updates or config changes. Instead of running five different commands and reading forum posts, I wanted one tool that looks at everything at once and handles the repair.
+![screenshot](screenshot.png)
 
 ## Features
 
-- Detects your distribution automatically (works on any Linux distro)
+- Detects your distribution automatically and works on any Linux distro
 - Shows your distribution logo at the top
 - Checks ALSA sound cards and their drivers
 - Verifies required kernel modules are loaded
@@ -21,11 +21,19 @@ I built this because I got tired of hunting down why audio stopped working after
 - Auto-heal restarts the full audio stack in the correct order, reloads modules, unmutes ALSA, resets audio state, installs missing packages, fixes user permissions, and enables services for permanence across reboots
 - Runs re-diagnosis automatically after healing
 
-## Requirements
+## Prerequisites
 
-- Linux (any distribution with /etc/os-release)
-- Go 1.21+ to build from source
-- Root access for auto-heal (diagnostics work without it)
+You only need Go to build the binary. If you do not have Go installed, grab it from your package manager:
+
+- **Debian / Ubuntu / Pop / Mint / Kali**: `sudo apt install golang-go git make`
+- **Fedora / RHEL / CentOS**: `sudo dnf install golang git make`
+- **Arch / Manjaro / EndeavourOS**: `sudo pacman -S go git make`
+- **openSUSE**: `sudo zypper install go git make`
+- **Void**: `sudo xbps-install go git make`
+- **Alpine**: `sudo apk add go git make`
+- **NixOS / Nix**: `nix-env -iA nixos.go nixos.git nixos.gnused`
+
+Or download it directly from https://go.dev/dl/ and extract it to /usr/local.
 
 ## Installation
 
@@ -40,7 +48,7 @@ Or build directly:
 
 ```
 cd audfix
-/tmp/go/bin/go build -ldflags="-s -w" -o audfix ./cmd/audfix
+go build -ldflags="-s -w" -o audfix ./cmd/audfix
 ```
 
 ## Usage
