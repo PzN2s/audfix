@@ -1,0 +1,12 @@
+audfix
+*.test
+*.out
+cover.html
+/tmp/
+dist/
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
